@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | NexusDeal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sidebar {
+            height: calc(100vh - 72px);
+            background: white;
+            border-right: 1px solid #eee;
+            position: sticky;
+            top: 72px;
+        }
+
+        .nav-link {
+            color: #002f34;
+            padding: 12px 20px;
+            font-weight: 500;
+        }
+
+        .nav-link.active {
+            background: #eef2f3;
+            color: #002f34;
+            border-left: 4px solid #002f34;
+        }
+
+        .nav-link:hover {
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: none;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="index.html" style="color: #002f34; font-size: 1.5rem;">NexusDeal</a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <span id="userName" class="fw-semibold">Ahmed Ali</span>
+                <img id="userPhoto" src="" class="rounded-circle" width="35" height="35" style="object-fit: cover;">
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 p-0 sidebar d-none d-md-block">
+                <div class="py-4">
+                    <a href="#" class="nav-link active" onclick="switchTab('myAds')"><i
+                            class="bi bi-card-list me-2"></i> My Ads</a>
+                    <a href="#" class="nav-link" onclick="switchTab('savedAds')"><i class="bi bi-heart me-2"></i> Saved
+                        Ads</a>
+                    <a href="#" class="nav-link" onclick="switchTab('monetization')"><i
+                            class="bi bi-graph-up-arrow me-2"></i> Business Features</a>
+                    <a href="#" class="nav-link" onclick="switchTab('settings')"><i class="bi bi-person me-2"></i> Edit
+                        Profile</a>
+                    <hr>
+                    <a href="index.html" class="nav-link text-danger"><i class="bi bi-box-arrow-right me-2"></i>
+                        Logout</a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-5">
+                <div id="dashboardContent">
+                    <div id="myAdsSection">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="fw-bold">My Active Ads</h2>
+                            <a href="sell.html" class="btn btn-warning fw-bold px-4">+ POST NEW AD</a>
+                        </div>
+                        <div class="row g-4" id="myAdsGrid">
+                            <!-- Injected by script -->
+                        </div>
+                    </div>
+
+                    <div id="savedAdsSection" class="d-none">
+                        <h2 class="fw-bold mb-4">Saved Ads</h2>
+                        <div class="row g-4" id="savedAdsGrid">
+                            <!-- Injected by script -->
+                        </div>
+                        <div id="noSavedAds" class="text-center py-5 d-none">
+                            <i class="bi bi-heart-break text-muted" style="font-size: 3rem;"></i>
+                            <p class="mt-3 text-muted">You haven't saved any ads yet.</p>
+                        </div>
+                    </div>
+
+                    <div id="monetizationSection" class="d-none">
+                        <h2 class="fw-bold mb-4">Premium Business Features</h2>
+                        <div class="row g-4">
+                            <!-- Subscription Info -->
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <h5 class="fw-bold">Current Plan</h5>
+                                    <div class="d-flex align-items-center gap-2 mt-2">
+                                        <span id="planName"
+                                            class="badge bg-warning text-dark px-3 py-2 fs-6">Premium</span>
+                                        <span class="text-success small"><i class="bi bi-check-circle-fill"></i>
+                                            Active</span>
+                                    </div>
+                                    <p class="text-muted small mt-2">Your next billing date is March 15, 2026.</p>
+                                    <button class="btn btn-outline-dark btn-sm w-100 mt-3">Manage Subscription</button>
+                                </div>
+                            </div>
+                            <!-- Ad Boosters -->
+                            <div class="col-md-8">
+                                <div class="stat-card">
+                                    <h5 class="fw-bold">Available Boost Packages</h5>
+                                    <div class="list-group list-group-flush mt-3">
+                                        <div
+                                            class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <div>
+                                                <h6 class="mb-0 fw-bold"><i
+                                                        class="bi bi-lightning-fill text-warning"></i> Ad Highlight</h6>
+                                                <small class="text-muted">Stay at the top of search results for 7
+                                                    days.</small>
+                                            </div>
+                                            <button class="btn btn-navy btn-sm px-3">Apply Boost</button>
+                                        </div>
+                                        <div
+                                            class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <div>
+                                                <h6 class="mb-0 fw-bold"><i class="bi bi-megaphone text-primary"></i>
+                                                    Premium Visibility</h6>
+                                                <small class="text-muted">Display your ad on the home page
+                                                    gallery.</small>
+                                            </div>
+                                            <button class="btn btn-navy btn-sm px-3">Apply Boost</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <h4 class="fw-bold mb-3">Store Insights</h4>
+                            <div class="row g-4 text-center">
+                                <div class="col-md-3">
+                                    <div class="stat-card">
+                                        <h3 class="fw-bold mb-0">1.2k</h3>
+                                        <small class="text-muted">Total Views</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="stat-card">
+                                        <h3 class="fw-bold mb-0">84</h3>
+                                        <small class="text-muted">Phone Clicks</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="stat-card">
+                                        <h3 class="fw-bold mb-0">12</h3>
+                                        <small class="text-muted">Weekly Leads</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="stat-card">
+                                        <h3 class="fw-bold mb-0">4.9</h3>
+                                        <small class="text-muted">Avg Rating</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data -->
+    <script src="users.js"></script>
+    <script src="products.js"></script>
+    <script>
+        // Mock Session
+        const currentUserId = 'ahmed_ali';
+        const user = window.nexusUsers.find(u => u.username === currentUserId);
+
+        function switchTab(tab) {
+            // Hide all
+            document.getElementById('myAdsSection').classList.add('d-none');
+            document.getElementById('savedAdsSection').classList.add('d-none');
+            document.getElementById('monetizationSection').classList.add('d-none');
+
+            // Deactivate all links
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+            // Show target
+            document.getElementById(`${tab}Section`).classList.remove('d-none');
+            event.currentTarget.classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup User Info
+            document.getElementById('userName').innerText = user.name;
+            document.getElementById('userPhoto').src = user.photo;
+            document.getElementById('planName').innerText = user.membership || 'Free';
+
+            // Render My Ads
+            const myAds = window.nexusProducts.filter(p => p.sellerId === currentUserId);
+            renderAdsGrid(myAds, 'myAdsGrid');
+
+            // Render Saved Ads
+            const savedIds = JSON.parse(localStorage.getItem('savedAds') || '[]');
+            const savedAds = window.nexusProducts.filter(p => savedIds.includes(p.id));
+            if (savedAds.length === 0) {
+                document.getElementById('noSavedAds').classList.remove('d-none');
+            } else {
+                renderAdsGrid(savedAds, 'savedAdsGrid');
+            }
+        });
+
+        function renderAdsGrid(products, containerId) {
+            const grid = document.getElementById(containerId);
+            grid.innerHTML = products.map(product => `
+                <div class="col-md-3">
+                    <div class="card h-100 product-card shadow-sm border-0 position-relative">
+                        <img src="${product.image}" class="card-img-top" alt="${product.title}" style="height: 150px; object-fit: cover;">
+                        <button class="btn btn-light position-absolute top-0 end-0 m-2 p-1" onclick="deleteAd(${product.id})">
+                            <i class="bi bi-trash text-danger"></i>
+                        </button>
+                        <div class="card-body p-3">
+                            <h6 class="fw-bold mb-1">Rs ${product.price.toLocaleString()}</h6>
+                            <p class="text-truncate small mb-2">${product.title}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-light text-success small border border-success">Active</span>
+                                <button class="btn btn-outline-dark btn-sm py-0" onclick="window.location.href='product-details.html?id=${product.id}'">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+
+</html>

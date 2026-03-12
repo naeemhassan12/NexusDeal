@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Phones | NexusDeal Marketplace</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="products.js"></script>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top border-bottom" id="mainNavbar">
+        <div class="container py-2">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-box me-2 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-intersect text-white"></i>
+                </div>
+                <span class="fw-bold">Nexus<span>Deal</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto align-items-center">
+                    <li class="nav-item me-3">
+                        <select class="form-select border-0 bg-light shadow-sm" id="locationSelect"
+                            style="width: 250px;">
+                            <option value="">All Pakistan</option>
+                            <option value="Lahore">Lahore, Pakistan</option>
+                            <option value="Karachi">Karachi, Pakistan</option>
+                            <option value="Islamabad">Islamabad, Pakistan</option>
+                        </select>
+                    </li>
+                    <li class="nav-item flex-grow-1 w-100 mt-2 mt-lg-0">
+                        <div class="input-group search-box">
+                            <input type="text" class="form-control border-0 bg-light shadow-sm" id="searchInput"
+                                placeholder="Find Cars, Mobile Phones and more...">
+                            <button class="btn btn-teal shadow-sm"><i class="bi bi-search"></i></button>
+                        </div>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center mt-3 mt-lg-0 ms-lg-3" id="userArea">
+                    <a href="auth.html" class="btn btn-link text-dark fw-semibold text-decoration-none me-3">Login</a>
+                    <a href="sell.html" class="btn btn-sell rounded-pill px-4 fw-bold">
+                        <i class="bi bi-plus-lg me-1"></i> SELL
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Subnav -->
+    <div class="bg-white shadow-sm py-2 mb-4 overflow-x-auto">
+        <div class="container d-flex gap-4 text-nowrap">
+            <a href="category.html" class="text-secondary text-decoration-none fw-semibold">ALL CATEGORIES</a>
+            <a href="mobile-phones.html" class="text-dark text-decoration-none fw-bold border-bottom border-teal">Mobile
+                Phones</a>
+            <a href="cars.html" class="text-secondary text-decoration-none hover-teal">Cars</a>
+            <a href="motorcycles.html" class="text-secondary text-decoration-none">Motorcycles</a>
+            <a href="houses.html" class="text-secondary text-decoration-none">Houses</a>
+            <a href="video-audios.html" class="text-secondary text-decoration-none">Video-Audios</a>
+            <a href="tablets.html" class="text-secondary text-decoration-none">Tablets</a>
+            <a href="land-plots.html" class="text-secondary text-decoration-none">Land & Plots</a>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <div class="row g-4">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+                <div class="filter-card p-4 shadow-sm h-100">
+                    <h4 class="fw-bold mb-4">Filters</h4>
+
+                    <!-- Search within Mobile -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Keyword</label>
+                        <input type="text" class="form-control border-0 bg-light py-2" id="mobileKeyword"
+                            placeholder="e.g. iPhone 14">
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Brands</label>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="form-check">
+                                <input class="form-check-input brand-checkbox" type="checkbox" value="Apple" id="apple">
+                                <label class="form-check-label" for="apple">Apple</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input brand-checkbox" type="checkbox" value="Samsung"
+                                    id="samsung">
+                                <label class="form-check-label" for="samsung">Samsung</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input brand-checkbox" type="checkbox" value="Xiaomi"
+                                    id="xiaomi">
+                                <label class="form-check-label" for="xiaomi">Xiaomi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input brand-checkbox" type="checkbox" value="Google"
+                                    id="google">
+                                <label class="form-check-label" for="google">Google</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input brand-checkbox" type="checkbox" value="OnePlus"
+                                    id="oneplus">
+                                <label class="form-check-label" for="oneplus">OnePlus</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Price Range</label>
+                        <div class="d-flex gap-2">
+                            <input type="number" class="form-control border-0 bg-light py-2" id="minPrice"
+                                placeholder="Min">
+                            <input type="number" class="form-control border-0 bg-light py-2" id="maxPrice"
+                                placeholder="Max">
+                        </div>
+                    </div>
+
+                    <!-- Condition Filter -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Condition</label>
+                        <div class="form-check">
+                            <input class="form-check-input condition-radio" type="radio" name="condition" value=""
+                                checked id="condAll">
+                            <label class="form-check-label" for="condAll">Any</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input condition-radio" type="radio" name="condition" value="New"
+                                id="condNew">
+                            <label class="form-check-label" for="condNew">New</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input condition-radio" type="radio" name="condition" value="Used"
+                                id="condUsed">
+                            <label class="form-check-label" for="condUsed">Used</label>
+                        </div>
+                    </div>
+
+                    <!-- PTA Filter -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">PTA Status</label>
+                        <div class="form-check">
+                            <input class="form-check-input pta-radio" type="radio" name="pta" value="" checked
+                                id="ptaAll">
+                            <label class="form-check-label" for="ptaAll">Any</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input pta-radio" type="radio" name="pta" value="Approved"
+                                id="ptaAppr">
+                            <label class="form-check-label" for="ptaAppr">PTA Approved</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input pta-radio" type="radio" name="pta" value="Non-PTA"
+                                id="ptaNon">
+                            <label class="form-check-label" for="ptaNon">Non-PTA</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-teal w-100 rounded-pill py-2 fw-bold mt-2"
+                        onclick="window.location.reload()">Reset Filters</button>
+                </div>
+            </div>
+
+            <!-- Product Grid Area -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold m-0">Mobile Phones</h2>
+                    <select class="form-select border-0 shadow-sm w-auto rounded-pill px-4 py-2" id="mobileSort">
+                        <option selected>Newest First</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                    </select>
+                </div>
+
+                <div class="row g-4" id="productsGrid">
+                    <!-- Dynamic Data -->
+                </div>
+                <div id="categoryPagination"></div>
+
+                <!-- Empty State -->
+                <div id="noProducts" class="text-center py-5 d-none text-secondary">
+                    <i class="bi bi-search fs-1 mb-3 d-block"></i>
+                    <h4>No Phones Found</h4>
+                    <p>Try adjusting your filters or location</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-4">NexusDeal</h5>
+                    <p class="text-secondary small">Premium marketplace for quality goods. Connect, deal, and grow with
+                        the community.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-4">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-secondary text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Terms of Service</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Help center</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 text-center text-md-start">
+                    <h5 class="fw-bold mb-4">Download App</h5>
+                    <div class="d-flex gap-2 justify-content-center justify-content-md-start">
+                        <img src="https://www.olx.com.pk/assets/iconAppStore_noinline.a730c585c82eb094778E29BC753FFDBD.svg"
+                            width="110">
+                        <img src="https://www.olx.com.pk/assets/iconGooglePlay_noinline.9892833785b4cd96d65f440553F59E10.svg"
+                            width="110">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="users.js"></script>
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Handle mobile-specific sorting link
+            const mobileSort = document.getElementById('mobileSort');
+            if (mobileSort) {
+                mobileSort.addEventListener('change', (e) => {
+                    // Since script.js already has sortSelects listener, this might be redundant 
+                    // but good for explicit page control if needed.
+                });
+            }
+
+            // Hero/Nav keywords sync
+            const kwInput = document.getElementById('mobileKeyword');
+            if (kwInput) {
+                kwInput.addEventListener('input', (e) => {
+                    const globalSearch = document.getElementById('searchInput');
+                    if (globalSearch) globalSearch.value = e.target.value;
+                    globalSearch.dispatchEvent(new Event('input'));
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

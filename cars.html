@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars for Sale in Pakistan | NexusDeal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-teal sticky-top shadow-sm py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-rocket-takeoff-fill fs-3"></i>
+                <span class="fw-bold fs-4 tracking-tight">NexusDeal</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 ms-lg-4 flex-grow-1 max-w-600">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white border-0"><i class="bi bi-geo-alt-fill text-teal"></i></span>
+                    <select class="form-select border-0 fw-semibold" id="locationSelect"
+                        style="max-width: 150px; cursor: pointer;">
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="Lahore">Lahore</option>
+                        <option value="Karachi">Karachi</option>
+                        <option value="Islamabad">Islamabad</option>
+                    </select>
+                    <input type="text" id="searchInput" class="form-control border-0 py-2 px-3"
+                        placeholder="Search cars, brands, filters...">
+                    <button class="btn btn-dark px-4" id="searchBtn">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="ms-lg-4 d-none d-lg-flex align-items-center gap-3">
+                <a href="login.html" class="text-white text-decoration-none fw-bold hover-underline">Login</a>
+                <button class="btn btn-warning rounded-pill px-4 fw-bold shadow-sm">+ SELL</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Header -->
+    <div class="bg-white border-bottom shadow-sm">
+        <div class="container py-3">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-teal text-decoration-none">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active">Cars</li>
+                </ol>
+            </nav>
+            <h2 class="fw-bold mt-2 mb-0">Cars in Pakistan</h2>
+        </div>
+    </div>
+
+    <!-- Sub Navigation -->
+    <div class="bg-white shadow-sm py-2 mb-4 overflow-x-auto">
+        <div class="container d-flex gap-4 text-nowrap" id="categoryNav">
+            <a href="category.html" class="text-dark text-decoration-none fw-semibold">ALL CATEGORIES</a>
+            <a href="mobile-phones.html" class="text-secondary text-decoration-none hover-teal">Mobile Phones</a>
+            <a href="cars.html" class="text-teal text-decoration-none fw-bold">Cars</a>
+            <a href="motorcycles.html" class="text-secondary text-decoration-none hover-teal">Motorcycles</a>
+            <a href="houses.html" class="text-secondary text-decoration-none hover-teal">Houses</a>
+            <a href="video-audios.html" class="text-secondary text-decoration-none hover-teal">Video-Audios</a>
+            <a href="tablets.html" class="text-secondary text-decoration-none hover-teal">Tablets</a>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <div class="row g-4">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 sticky-sidebar">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0">Filters</h5>
+                        <button class="btn btn-sm btn-link text-teal text-decoration-none p-0 fw-bold"
+                            onclick="location.reload()">Clear All</button>
+                    </div>
+
+                    <!-- Make Filter -->
+                    <div class="filter-section mb-4">
+                        <label class="form-label fw-bold mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-car-front-fill text-teal"></i> Brand / Make
+                        </label>
+                        <div class="filter-options d-flex flex-column gap-2 overflow-y-auto" style="max-height: 200px;">
+                            <div class="form-check">
+                                <input class="form-check-input make-checkbox" type="checkbox" value="Honda" id="honda">
+                                <label class="form-check-label small" for="honda">Honda</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input make-checkbox" type="checkbox" value="Toyota"
+                                    id="toyota">
+                                <label class="form-check-label small" for="toyota">Toyota</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input make-checkbox" type="checkbox" value="Suzuki"
+                                    id="suzuki">
+                                <label class="form-check-label small" for="suzuki">Suzuki</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input make-checkbox" type="checkbox" value="KIA" id="kia">
+                                <label class="form-check-label small" for="kia">KIA</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input make-checkbox" type="checkbox" value="Hyundai"
+                                    id="hyundai">
+                                <label class="form-check-label small" for="hyundai">Hyundai</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input make-checkbox" type="checkbox" value="MG" id="mg">
+                                <label class="form-check-label small" for="mg">MG</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input make-checkbox" type="checkbox" value="Changan"
+                                    id="changan">
+                                <label class="form-check-label small" for="changan">Changan</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fuel Type Filter -->
+                    <div class="filter-section mb-4">
+                        <label class="form-label fw-bold mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-fuel-pump-fill text-teal"></i> Fuel Type
+                        </label>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input fuel-radio" type="radio" name="fuel" id="allFuel" value=""
+                                checked>
+                            <label class="form-check-label small" for="allFuel">All Fuels</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input fuel-radio" type="radio" name="fuel" id="petrol"
+                                value="Petrol">
+                            <label class="form-check-label small" for="petrol">Petrol</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input fuel-radio" type="radio" name="fuel" id="diesel"
+                                value="Diesel">
+                            <label class="form-check-label small" for="diesel">Diesel</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input fuel-radio" type="radio" name="fuel" id="hybrid"
+                                value="Hybrid">
+                            <label class="form-check-label small" for="hybrid">Hybrid</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input fuel-radio" type="radio" name="fuel" id="electric"
+                                value="Electric">
+                            <label class="form-check-label small" for="electric">Electric</label>
+                        </div>
+                    </div>
+
+                    <!-- Transmission Filter -->
+                    <div class="filter-section mb-4">
+                        <label class="form-label fw-bold mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-gear-wide-connected text-teal"></i> Transmission
+                        </label>
+                        <div class="btn-group w-100 shadow-sm" role="group">
+                            <input type="radio" class="btn-check trans-radio" name="trans" id="allTrans" value=""
+                                checked>
+                            <label class="btn btn-outline-teal btn-sm fw-bold" for="allTrans">All</label>
+
+                            <input type="radio" class="btn-check trans-radio" name="trans" id="auto" value="Automatic">
+                            <label class="btn btn-outline-teal btn-sm fw-bold" for="auto">Auto</label>
+
+                            <input type="radio" class="btn-check trans-radio" name="trans" id="manual" value="Manual">
+                            <label class="btn btn-outline-teal btn-sm fw-bold" for="manual">Manual</label>
+                        </div>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-section mb-4">
+                        <label class="form-label fw-bold mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-cash-coin text-teal"></i> Price Range
+                        </label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="number" id="minPrice"
+                                    class="form-control form-control-sm border-0 bg-light rounded-3 p-2"
+                                    placeholder="Min">
+                            </div>
+                            <div class="col-6">
+                                <input type="number" id="maxPrice"
+                                    class="form-control form-control-sm border-0 bg-light rounded-3 p-2"
+                                    placeholder="Max">
+                            </div>
+                        </div>
+                        <button class="btn btn-dark btn-sm w-100 mt-2 rounded-3 fw-bold shadow-sm"
+                            onclick="applyGlobalFilters()">Apply Price</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="col-lg-9">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                    <p class="mb-0 text-secondary fw-medium" id="productCount">Showing 0 cars for sale</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="small text-secondary fw-bold text-nowrap">SORT BY:</span>
+                        <select class="form-select form-select-sm border-0 shadow-sm fw-bold rounded-3" id="sortSelect"
+                            style="width: 180px;">
+                            <option value="newest">Newly Listed</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-4" id="productsGrid">
+                    <!-- Products will be loaded here via script.js -->
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center gap-2" id="categoryPagination">
+                        <!-- Pagination will be loaded here -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-teal mb-4">NexusDeal</h5>
+                    <p class="text-secondary small">Pakistan's most trusted online marketplace for cars, mobiles,
+                        property, and more. Find the best deals in your city today.</p>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-4">Popular Categories</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        <li class="mb-2"><a href="cars.html"
+                                class="text-decoration-none text-secondary hover-white">Cars</a></li>
+                        <li class="mb-2"><a href="mobile-phones.html"
+                                class="text-decoration-none text-secondary hover-white">Mobiles</a></li>
+                        <li class="mb-2"><a href="motorcycles.html"
+                                class="text-decoration-none text-secondary hover-white">Motorcycles</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-4">About Us</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary hover-white">Company
+                                Info</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary hover-white">Our
+                                Blogs</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary hover-white">Contact
+                                Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-4">Newsletter</h6>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control bg-secondary border-0 text-white"
+                            placeholder="Email address">
+                        <button class="btn btn-teal text-white fw-bold">JOIN</button>
+                    </div>
+                    <div class="d-flex gap-3 fs-5 text-secondary">
+                        <i class="bi bi-facebook hover-teal cursor-pointer"></i>
+                        <i class="bi bi-twitter-x hover-teal cursor-pointer"></i>
+                        <i class="bi bi-instagram hover-teal cursor-pointer"></i>
+                        <i class="bi bi-linkedin hover-teal cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="text-center text-secondary small mb-0">&copy; 2024 NexusDeal. Developed with <i
+                    class="bi bi-heart-fill text-danger mx-1"></i> for Pakistan.</p>
+        </div>
+    </footer>
+
+    <script src="users.js"></script>
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

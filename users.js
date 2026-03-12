@@ -1,0 +1,101 @@
+const users = [
+    {
+        username: 'ahmed_ali',
+        name: 'Ahmed Ali',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&h=400&q=80',
+        location: 'Gulberg, Lahore',
+        joinDate: 'Jan 2023',
+        phone: '03001234567',
+        phoneVerified: true,
+        emailVerified: true,
+        rating: 4.8,
+        reviewsCount: 156,
+        totalAds: 12,
+        lastActive: '10 mins ago',
+        about: 'Premium electronics seller in Lahore. I deal in all kinds of genuine Apple and Samsung products.'
+    },
+    {
+        username: 'smart_tech',
+        name: 'Smart Tech Official',
+        photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?fit=crop&w=400&h=400&q=80',
+        location: 'DHA Phase 5, Karachi',
+        joinDate: 'Mar 2022',
+        phone: '03217654321',
+        phoneVerified: true,
+        emailVerified: true,
+        rating: 4.9,
+        reviewsCount: 432,
+        totalAds: 45,
+        lastActive: 'Online',
+        about: 'Verified retailer for smartphones and accessories. Customer satisfaction is our priority.',
+        isBusiness: true,
+        storeLogo: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?fit=crop&w=400&h=400&q=80',
+        businessVerified: true,
+        membership: 'Premium',
+        monetization: {
+            subscription: 'Monthly',
+            packages: ['Ad Boost', 'Premium Visibility']
+        }
+    },
+    {
+        username: 'irfan_motors',
+        name: 'Irfan Motors',
+        photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?fit=crop&w=400&h=400&q=80',
+        location: 'Blue Area, Islamabad',
+        joinDate: 'Nov 2021',
+        phone: '03008887766',
+        phoneVerified: true,
+        emailVerified: true,
+        rating: 4.7,
+        reviewsCount: 89,
+        totalAds: 8,
+        lastActive: '2 hours ago',
+        about: 'Trusted car dealer in Islamabad. Specializing in imported and local sedans.',
+        isBusiness: true,
+        storeLogo: 'https://images.unsplash.com/photo-1562519819-016930ada31b?fit=crop&w=400&h=400&q=80',
+        businessVerified: true,
+        membership: 'Gold',
+        monetization: {
+            subscription: 'Monthly',
+            packages: ['Featured Placement', 'Premium Visibility']
+        }
+    },
+    {
+        username: 'mubarak_realestate',
+        name: 'Mubarak Real Estate',
+        photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fit=crop&w=400&h=400&q=80',
+        location: 'DHA, Lahore',
+        joinDate: 'Jun 2020',
+        phone: '03004445566',
+        phoneVerified: true,
+        emailVerified: true,
+        rating: 4.6,
+        reviewsCount: 210,
+        totalAds: 15,
+        lastActive: '1 day ago',
+        about: 'Commercial and residential property experts in DHA and Bahria Town.',
+        isBusiness: true,
+        businessVerified: true,
+        membership: 'Basic',
+        storeLogo: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?fit=crop&w=400&h=400&q=80'
+    },
+    {
+        username: 'bike_hub',
+        name: 'Bike Hub',
+        photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?fit=crop&w=400&h=400&q=80',
+        location: 'Saddar, Karachi',
+        joinDate: 'Sep 2022',
+        phone: '03001112233',
+        phoneVerified: true,
+        emailVerified: false,
+        rating: 4.5,
+        reviewsCount: 67,
+        totalAds: 22,
+        lastActive: 'Active today',
+        about: 'Quality pre-owned motorcycles. We check every bike before listing.',
+        isBusiness: true,
+        membership: 'Basic'
+    }
+];
+
+window.nexusUsers = users;
